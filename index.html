@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPACE | Bloqueador de anúncios e rastreadores para Android · DRG STUDIO</title>
+<meta name="description" content="SPACE bloqueia anúncios, rastreadores e sites perigosos no próprio telemóvel Android. Controle o consumo de internet de cada app. Grátis para começar, Premium a partir de 50 MT por mês. Baixe o APK oficial. Um produto DRG STUDIO.">
+<meta name="theme-color" content="#060607">
+<meta property="og:title" content="SPACE | Navegue com mais segurança">
+<meta property="og:description" content="Bloqueio de anúncios, rastreadores e sites perigosos no seu Android. Controle o consumo de internet de cada app. Baixe grátis.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://drgstudio.github.io/Space/img/og.png">
+<link rel="canonical" href="https://drgstudio.github.io/Space/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="keywords" content="SPACE, bloqueador de anúncios Android, bloquear rastreadores, proteção DNS, controlar consumo de internet, cortar internet apps, baixar SPACE, DRG STUDIO">
+<meta name="author" content="DRG STUDIO">
+<meta property="og:url" content="https://drgstudio.github.io/Space/">
+<meta property="og:site_name" content="SPACE">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SPACE | Bloqueador de anúncios e rastreadores para Android">
+<meta name="twitter:description" content="Anúncios, rastreadores e sites perigosos bloqueados no próprio telemóvel. Baixe o app grátis.">
+<meta name="twitter:image" content="https://drgstudio.github.io/Space/img/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SPACE","operatingSystem":"Android 8.0+","applicationCategory":"UtilitiesApplication","inLanguage":"pt","description":"Bloqueador de anúncios, rastreadores e domínios maliciosos para Android, através de um filtro DNS local, com controlo do consumo de internet por app.","softwareVersion":"1.8.1","downloadUrl":"https://drgstudio.github.io/Space/downloads/Space.apk","image":"https://drgstudio.github.io/Space/img/og.png","offers":[{"@type":"Offer","name":"Grátis","price":"0","priceCurrency":"MZN"},{"@type":"Offer","name":"Premium (1 mês)","price":"50","priceCurrency":"MZN"}],"author":{"@type":"Organization","name":"DRG STUDIO"}}
+</script>
+
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#060607;
+  --ink-2:#0A0A0D;
+  --panel:#111115;
+  --line:#23232A;
+  --red:#FF1F2D;
+  --red-d:#E11D2A;
+  --red-2:#FF7A82;
+  --good:#3DDC97;
+  --text:#F4F4F6;
+  --muted:#9A9AA8;
+  --stage-red:#2A0C10;
+  --stage-wine:#260A1C;
+  --stage-steel:#1A1A20;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --gutter:clamp(20px,5vw,56px);
+  --max:1160px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+html,body{overflow-x:clip}
+body{background:var(--ink);color:var(--text);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.03em;font-weight:800;line-height:1.05;text-wrap:balance}
+p{max-width:58ch;text-wrap:pretty}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:10px 16px;border-radius:10px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--red-2);outline-offset:3px;border-radius:8px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;font:600 1.0625rem/1 var(--body);text-decoration:none;border-radius:16px;padding:18px 26px;background:var(--red-d);color:#fff;box-shadow:0 10px 40px -10px rgba(255,31,45,.7),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .15s ease,background .15s ease}
+.btn:hover{background:#F52636;transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.small{padding:11px 18px;font-size:.95rem;border-radius:12px;box-shadow:none}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--text)}
+.btn.ghost:hover{background:var(--panel);border-color:#3a3a44}
+
+/* ---------- Header ---------- */
+header.top{position:sticky;top:0;z-index:50;background:rgba(6,6,7,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(35,35,42,.7)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{width:40px;height:40px;border-radius:12px;background:#0A0A0D;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.logo svg{width:26px;height:26px}
+.brand b{font:800 1.2rem/1 var(--display);letter-spacing:.02em;display:block}
+.brand small{display:block;font-size:.72rem;color:var(--red-2);font-weight:600;letter-spacing:.02em;margin-top:3px}
+nav.main{display:flex;align-items:center;gap:28px}
+nav.main a:not(.btn){text-decoration:none;color:var(--muted);font-weight:500;font-size:.98rem}
+nav.main a:not(.btn):hover{color:var(--text)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:clip;padding:clamp(44px,7vw,96px) 0 clamp(56px,8vw,110px);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-10% -10% auto 35%;height:90%;background:radial-gradient(closest-side,rgba(255,31,45,.26),transparent 72%);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lead{font-size:clamp(1.08rem,1.6vw,1.26rem);color:#C9C9D2;margin-bottom:34px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
+.meta{color:var(--muted);font-size:.95rem;line-height:1.5}
+.meta b{color:var(--text);font-weight:600}
+.stage-hero{position:relative;display:flex;justify-content:center;padding:10px 0 0}
+.stage-hero .art{width:min(430px,100%);height:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+
+/* ---------- Phone frame ---------- */
+.phone{width:min(300px,72vw);border-radius:42px;padding:9px;background:linear-gradient(160deg,#34343d,#14141a 40%,#24141a);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px #34343d,0 0 90px -20px rgba(255,31,45,.4);position:relative;flex:none}
+.phone .screen{background:#000;border-radius:34px;overflow:hidden;min-height:1000px}
+.phone img{width:100%;height:auto}
+
+/* toasts no hero: avisos de bloqueio, a aparecer uma vez */
+.toasts{position:absolute;left:-10%;bottom:8%;display:flex;flex-direction:column;gap:10px;width:min(280px,76%);pointer-events:none}
+.bub{display:flex;gap:11px;align-items:center;font:500 .95rem/1.3 var(--body);padding:12px 15px;border-radius:16px;background:rgba(17,17,21,.95);border:1px solid #34343d;box-shadow:0 18px 40px -14px rgba(0,0,0,.9);backdrop-filter:blur(8px);opacity:0;transform:translateY(14px) scale(.98);animation:pop .55s cubic-bezier(.2,.8,.2,1) forwards}
+.bub .i{width:30px;height:30px;border-radius:9px;background:rgba(255,31,45,.14);color:var(--red);display:grid;place-items:center;flex:none}
+.bub .i svg{width:17px;height:17px}
+.bub b{display:block;font-weight:600;font-size:.95rem}
+.bub small{display:block;color:var(--muted);font-size:.8rem;margin-top:1px}
+.bub.ok{align-self:flex-start;background:transparent;border:0;box-shadow:none;backdrop-filter:none;padding:0 4px;color:var(--good);font-weight:600;font-size:.92rem}
+.bub.ok svg{width:18px;height:18px}
+.b1{animation-delay:.9s}.b2{animation-delay:2s}.b3{animation-delay:2.9s}
+@keyframes pop{to{opacity:1;transform:none}}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(64px,9vw,120px) 0}
+.sec-head{margin-bottom:clamp(36px,5vw,64px)}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.4rem);max-width:19ch}
+.sec-head p{color:var(--muted);margin-top:16px;font-size:1.1rem}
+
+/* feature rows: cada cor é a cor de um cartão dentro do app */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,88px);align-items:center;margin-bottom:clamp(48px,7vw,96px)}
+.feature:last-child{margin-bottom:0}
+.feature.flip .stage{order:2}
+.stage{height:clamp(420px,46vw,540px);border-radius:32px;display:flex;justify-content:center;align-items:flex-start;padding-top:44px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.06)}
+.stage .phone{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:-4px;align-self:flex-start}
+.stage .phone .screen{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.stage.short{height:clamp(340px,34vw,400px)}
+.stage.red{background:radial-gradient(120% 90% at 50% 0%,#5c141c 0%,var(--stage-red) 55%,#14070a 100%)}
+.stage.wine{background:radial-gradient(120% 90% at 50% 0%,#52153d 0%,var(--stage-wine) 55%,#12060e 100%)}
+.stage.steel{background:radial-gradient(120% 90% at 50% 0%,#3a3a45 0%,var(--stage-steel) 55%,#0c0c0f 100%)}
+.feature h3{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:16px}
+.feature p{color:#C2C2CC}
+.feature ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:10px;max-width:52ch}
+.feature li{display:flex;gap:12px;align-items:flex-start;color:var(--text);font-size:1rem}
+.feature li svg{width:20px;height:20px;margin-top:3px;flex:none;color:var(--red-2)}
+.feature.wine li svg{color:#FF8FC4}
+.feature.steel li svg{color:#C9C9D6}
+.tag{font:600 .75rem/1 var(--body);background:var(--red-d);color:#fff;border-radius:99px;padding:4px 9px;margin-left:8px;vertical-align:middle;letter-spacing:.01em;white-space:nowrap}
+.tag.ghost{background:transparent;border:1px solid rgba(255,31,45,.5);color:var(--red-2)}
+
+/* ferramentas extra */
+.tools{margin-top:clamp(56px,8vw,104px)}
+.tools h3{font-size:1.5rem;margin-bottom:28px}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,4vw,56px)}
+.tool{padding:22px 0 26px;border-top:1px solid var(--line)}
+.tool b{display:block;font:600 1.08rem/1.3 var(--body);margin-bottom:6px}
+.tool>span{color:var(--muted);font-size:.98rem;display:block;max-width:34ch}
+
+/* ---------- Vantagens ---------- */
+.adv{background:var(--ink-2);border-block:1px solid var(--line)}
+.adv-list{display:grid;border-top:1px solid var(--line)}
+.adv-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px clamp(20px,5vw,72px);padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.adv-row h3{font-size:clamp(1.35rem,2.4vw,1.85rem);letter-spacing:-.025em}
+.adv-row p{color:#BDBDC8;max-width:56ch}
+
+/* ---------- Preços ---------- */
+.pricing{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,64px);align-items:start}
+.cmp{width:100%;border-collapse:collapse;font-size:1rem}
+.cmp th,.cmp td{text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}
+.cmp thead th{font-weight:600;color:var(--muted);font-size:.9rem}
+.cmp td:first-child{color:#CFCFD8}
+.cmp td:nth-child(2){color:var(--muted)}
+.cmp td:nth-child(3){color:var(--text);font-weight:600}
+.cmp .no{opacity:.6}
+.cmp .grp th{padding:30px 0 10px;font:600 .74rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--red-2);border-bottom:1px solid var(--line)}
+.cmp tbody .grp:first-child th{padding-top:18px}
+.plans{display:grid;gap:12px;position:sticky;top:96px}
+.plan{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.plan.best{border-color:var(--red);background:linear-gradient(180deg,#2a0d12,var(--panel))}
+.plan b{font:800 1.25rem/1.2 var(--display);letter-spacing:-.02em}
+.plan .price{font:800 1.5rem/1 var(--display);text-align:right}
+.plan small{color:var(--muted);font-size:.88rem}
+.plan small.save{color:var(--good);font-weight:600;text-align:right}
+.pay-note{margin-top:18px;color:var(--muted);font-size:.95rem}
+
+/* ---------- Download ---------- */
+.dl{padding-top:clamp(64px,9vw,120px)}
+.dl-card{position:relative;overflow:hidden;border-radius:36px;border:1px solid #4a1b22;background:radial-gradient(90% 120% at 100% 0%,rgba(255,31,45,.28),transparent 60%),linear-gradient(180deg,#1a0b0e,#0c0709);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:start}
+.dl-card h2{font-size:clamp(2.1rem,4.6vw,3.6rem);margin-bottom:16px}
+.dl-card .lead{color:#CFCFD8;margin-bottom:28px}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0;border-top:1px solid rgba(255,255,255,.1)}
+.specs dt,.specs dd{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.specs dt{color:var(--muted);padding-right:28px;font-size:.98rem}
+.specs dd{font-weight:600;text-align:right}
+.specs dd.ver{color:var(--red-2);font-family:var(--display);font-size:1.3rem;letter-spacing:-.01em}
+.dl-side h3{font-size:1.25rem;margin-bottom:18px}
+.steps{list-style:none;padding:0;display:grid;gap:18px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;color:#CFCFD8;font-size:1rem;line-height:1.5}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:rgba(255,31,45,.16);border:1px solid #6a2a32;display:grid;place-items:center;font:800 .95rem var(--display);color:var(--red-2)}
+.steps b{color:var(--text);font-weight:600}
+.safe{margin-top:22px;font-size:.92rem;color:var(--muted);max-width:44ch}
+.verify{margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
+.verify h3{font-size:1.05rem;margin-bottom:10px}
+.verify p{font-size:.92rem;color:var(--muted);max-width:none;margin-bottom:14px}
+.verify code{display:block;font:500 .84rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#E7E7EC;word-break:break-all;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px}
+.copy{margin-top:12px;display:inline-flex;align-items:center;background:transparent;border:1px solid var(--line);color:var(--text);font:600 .9rem var(--body);padding:9px 16px;border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.copy:hover{border-color:var(--red);background:rgba(255,31,45,.08)}
+
+/* ---------- Contacto ---------- */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,88px);align-items:start}
+.channels{display:grid;gap:14px;margin-top:30px}
+.channel{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--panel);text-decoration:none;transition:border-color .15s,background .15s}
+a.channel:hover{border-color:#6a2a32;background:#18121a}
+.channel .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;background:#2a0f14;color:var(--red-2)}
+.channel .ic svg{width:22px;height:22px}
+.channel.wa .ic{background:#0f2a24;color:var(--good)}
+.channel b{display:block;font-weight:600}
+.channel span{color:var(--muted);font-size:.95rem;word-break:break-word}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font-weight:600;font-size:1.06rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--red-2);border-bottom:2px solid var(--red-2);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:4px}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{color:#BDBDC8;padding:0 0 20px;max-width:60ch}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+footer .brand{color:var(--text)}
+footer .brand b{font-size:1.05rem}
+footer a{text-decoration:none;color:var(--muted)}
+footer a:hover{color:var(--text)}
+.fine{margin-top:18px;font-size:.85rem;color:#6f6f7c;max-width:70ch}
+
+/* ---------- Responsive ---------- */
+@media (max-width:920px){
+  nav.main a:not(.btn){display:none}
+  .hero .wrap,.feature,.pricing,.dl-card,.contact-grid{grid-template-columns:1fr}
+  .feature.flip .stage{order:0}
+  .stage-hero{margin-top:16px}
+  .toasts{left:0}
+  .tools-grid{grid-template-columns:1fr 1fr}
+  .adv-row{grid-template-columns:1fr}
+  .plans{position:static}
+}
+@media (max-width:560px){
+  .tools-grid{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+  .btn.small{width:auto}
+  .toasts{width:86%;bottom:4%}
+  .specs dd{font-size:.98rem}
+  .stage{height:400px;padding-top:32px}
+  .cmp{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bub{animation:none;opacity:1;transform:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="SPACE, por DRG STUDIO">
+      <span class="logo"><svg viewBox="0 0 108 108" aria-hidden="true"><g fill="none" stroke="#FF1F2D" stroke-width="8" stroke-linecap="round"><path d="M54 24v30"/><path d="M36 37a31 31 0 1 0 36 0"/></g></svg></span>
+      <span><b>SPACE</b><small>by DRG STUDIO</small></span>
+    </a>
+    <nav class="main" aria-label="Principal">
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#vantagens">Vantagens</a>
+      <a href="#precos">Premium</a>
+      <a href="#suporte">Suporte</a>
+      <a class="btn small" href="#baixar" data-apk>Baixar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<!-- ================= HERO ================= -->
+<div class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <h1>Navegue com <em>mais segurança.</em></h1>
+      <p class="lead">O SPACE bloqueia anúncios, rastreadores e sites perigosos diretamente no seu telemóvel e mostra quais apps gastam a sua internet. Páginas mais limpas, mais privacidade e controle nas suas mãos.</p>
+      <div class="cta-row">
+        <a class="btn" href="downloads/Space.apk" data-apk download>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.7-3a.35.35 0 0 0-.6-.35l-1.75 3.03a10.8 10.8 0 0 0-8.9 0L6.3 6.15a.35.35 0 0 0-.6.35l1.7 3A10 10 0 0 0 2 18h20a10 10 0 0 0-4.4-8.5zM8 15.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Baixar para Android
+        </a>
+        <p class="meta"><b>Versão <span data-bind="version">1.8.1</span></b><br>Android 8.0 ou superior · grátis para começar</p>
+      </div>
+    </div>
+
+    <div class="stage-hero">
+      <img class="art" src="img/home.webp" width="610" height="830" alt="Ecrã inicial do SPACE com o botão de ativar a proteção e os contadores de anúncios, rastreadores e ameaças bloqueados">
+      <div class="toasts" aria-hidden="true">
+        <div class="bub b1"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 18.4L18.4 5.6"/></svg></span><span><b>Anúncio bloqueado</b><small>anuncios.exemplo.com</small></span></div>
+        <div class="bub b2"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/></svg></span><span><b>Rastreador bloqueado</b><small>rastreio.exemplo.net</small></span></div>
+        <div class="bub ok b3"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.2"/><path d="M6.4 10.3l2.6 2.6 4.6-5.2"/></svg>Proteção ativa</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FUNCIONALIDADES ================= -->
+<section id="funcionalidades" style="padding-top:clamp(24px,4vw,48px)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Tudo o que você precisa para uma internet mais limpa</h2>
+      <p>Um app só, que filtra, mostra e controla. A filtragem é feita no seu telemóvel e você decide o que cada app pode fazer.</p>
+    </div>
+
+    <article class="feature red">
+      <div class="stage red">
+        <div class="phone"><div class="screen"><img src="img/shot-consumo.webp" width="720" height="1406" loading="lazy" alt="Ecrã Consumo do SPACE a listar as apps que mais gastam internet em segundo plano, com o botão Cortar em cada uma"></div></div>
+      </div>
+      <div>
+        <h3>Descubra quem gasta a sua internet</h3>
+        <p>O separador Consumo mostra quais apps usam dados quando você não as está a usar. Os valores são reais, vêm do próprio Android, e você pode ver por hoje ou pelos últimos 7 dias.</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Ranking das apps que mais gastam em segundo plano</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Wi-Fi e dados móveis somados, sem estimativas</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Corte a internet de uma app com um toque<span class="tag ghost">Premium</span></span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feature flip wine">
+      <div class="stage wine short">
+        <div class="phone"><div class="screen"><img src="img/shot-controlo.webp" width="720" height="650" loading="lazy" alt="Ecrã Controlo do SPACE com as opções Cortar internet a apps, Internet estável e Sempre ativo"></div></div>
+      </div>
+      <div>
+        <h3>Controle total das suas apps</h3>
+        <p>No separador Controlo você decide quem pode usar a internet e mantém a proteção sempre pronta, sem ter de se lembrar de a ligar.</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Corte a internet às apps que escolher, ou a todas exceto as que quiser manter<span class="tag ghost">Premium</span></span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Internet estável: cache mais longa e respostas guardadas mesmo sem rede<span class="tag ghost">Premium</span></span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Sempre ativo: a proteção volta sozinha ao reiniciar o telemóvel<span class="tag ghost">Premium</span></span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feature steel">
+      <div class="stage steel">
+        <div class="phone"><div class="screen"><img src="img/shot-estatisticas.webp" width="720" height="1015" loading="lazy" alt="Ecrã Estatísticas do SPACE com Quem te espia, contadores desde sempre e o botão Repor estatísticas"></div></div>
+      </div>
+      <div>
+        <h3>Veja o que está a ser bloqueado</h3>
+        <p>As estatísticas mostram o que o SPACE travou por você e quais apps mais tentaram contactar rastreadores, anúncios ou sites perigosos.</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Contadores de anúncios, rastreadores, ameaças e pedidos protegidos</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Quem te espia: as apps mais insistentes, por ordem</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Histórico de bloqueios com o motivo: os últimos 10 no grátis, completo no Premium</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Relatório semanal por notificação<span class="tag ghost">Premium</span></span></li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="tools">
+      <h3>E ainda no app</h3>
+      <div class="tools-grid">
+        <div class="tool"><b>Anúncios e rastreadores</b><span>Bloqueia domínios conhecidos de publicidade e rastreamento em todas as apps, com proteção anti-camuflagem (CNAME).</span></div>
+        <div class="tool"><b>Malware e phishing</b><span>Malware conhecido bloqueado para todos. O Premium acrescenta phishing, fraudes e listas avançadas.</span></div>
+        <div class="tool"><b>Perfis de proteção<span class="tag ghost">Premium</span></b><span>Navegação, Proteção máxima, Privacidade ou Personalizado.</span></div>
+        <div class="tool"><b>Foco e Crianças</b><span>Bloqueie redes sociais e vídeos com horário, ou conteúdo adulto e jogos de azar.</span></div>
+        <div class="tool"><b>Saúde do telemóvel</b><span>Procura ficheiros inúteis, APKs esquecidos e apps com sinais de risco. Não é um antivírus.</span></div>
+        <div class="tool"><b>Proteção da app e dos dados</b><span>Bloqueio da app, ecrã privado e histórico cifrado no aparelho, sem cópias na nuvem.</span></div>
+        <div class="tool"><b>Boost de internet<span class="tag ghost">Premium</span></b><span>DNS acelerado com cache inteligente, servidor mais rápido e diagnóstico da ligação.</span></div>
+        <div class="tool"><b>Super poupança<span class="tag ghost">Premium</span></b><span>Só as apps essenciais ficam com internet, com opção de pausar com o ecrã apagado.</span></div>
+        <div class="tool"><b>Lista pessoal e exceções</b><span>Bloqueie os seus próprios sites (até 5 no grátis) e permita o que for preciso.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VANTAGENS ================= -->
+<section class="adv" id="vantagens">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Por que usar o SPACE</h2>
+    </div>
+    <div class="adv-list">
+      <div class="adv-row"><h3>Filtragem no próprio telemóvel</h3><p>Os pedidos de endereços são analisados no aparelho. O SPACE não envia o que você navega para os nossos servidores.</p></div>
+      <div class="adv-row"><h3>Sem conta para usar</h3><p>Instale, ligue a proteção e pronto. A conta só é pedida se quiser ativar o Premium.</p></div>
+      <div class="adv-row"><h3>Valores reais, sem estimativas</h3><p>O consumo de cada app vem do próprio Android. Você vê quem gasta e decide quem deixa de usar internet.</p></div>
+      <div class="adv-row"><h3>Privacidade por desenho</h3><p>O histórico de bloqueios fica cifrado no aparelho e apaga-se sozinho ao fim de 30 dias. Sem cópias de segurança na nuvem.</p></div>
+      <div class="adv-row"><h3>Claro sobre os limites</h3><p>Não remove todos os anúncios de todas as apps e não substitui um antivírus. Dizemos o que faz e o que não faz.</p></div>
+      <div class="adv-row"><h3>Pague com M-Pesa</h3><p>Comece grátis, com 15 minutos de proteção por dia. Se quiser mais, o Premium custa a partir de 50 MT por mês.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PREMIUM ================= -->
+<section id="precos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Comece grátis. Avance com o Premium.</h2>
+      <p>O plano grátis dá 15 minutos de proteção por dia. O Premium tira o limite e abre todas as funções de controlo.</p>
+    </div>
+    <div class="pricing">
+      <table class="cmp">
+        <thead><tr><th></th><th>Grátis</th><th>Premium</th></tr></thead>
+        <tbody>
+          <tr class="grp"><th colspan="3">Proteção</th></tr>
+          <tr><td>Tempo de proteção</td><td>15 min por dia</td><td>Ilimitado</td></tr>
+          <tr><td>Bloqueio de anúncios</td><td>Básico</td><td>Avançado</td></tr>
+          <tr><td>Rastreadores</td><td>Básico</td><td>Avançado</td></tr>
+          <tr><td>Malware conhecido</td><td>Básico</td><td>Avançado</td></tr>
+          <tr><td>Phishing e fraudes</td><td class="no">Não</td><td>Sim</td></tr>
+          <tr><td>Perfis de proteção</td><td>Básico</td><td>Todos</td></tr>
+          <tr><td>Foco e Crianças</td><td>Sim</td><td>Sim</td></tr>
+          <tr><td>Lista pessoal de sites</td><td>Até 5 sites</td><td>Sem limite</td></tr>
+          <tr><td>Saúde do telemóvel e Quem te espia</td><td>Sim</td><td>Sim</td></tr>
+          <tr class="grp"><th colspan="3">Controlo e internet</th></tr>
+          <tr><td>Cortar internet a apps</td><td class="no">Não</td><td>Sim</td></tr>
+          <tr><td>Bloquear todas, exceto…</td><td class="no">Não</td><td>Sim</td></tr>
+          <tr><td>Corte total</td><td class="no">Não</td><td>Sim</td></tr>
+          <tr><td>Super poupança de internet</td><td class="no">Não</td><td>Sim</td></tr>
+          <tr><td>Boost de internet</td><td class="no">Não</td><td>Sim</td></tr>
+          <tr><td>Internet estável (modo extra)</td><td class="no">Não</td><td>Sim</td></tr>
+          <tr><td>Sempre ativo</td><td class="no">Não</td><td>Sim</td></tr>
+          <tr class="grp"><th colspan="3">Relatórios</th></tr>
+          <tr><td>Histórico de bloqueios</td><td>Últimos 10</td><td>Completo</td></tr>
+          <tr><td>Gráfico diário e semanal</td><td class="no">Não</td><td>Sim</td></tr>
+          <tr><td>Domínios mais bloqueados</td><td class="no">Não</td><td>Sim</td></tr>
+          <tr><td>Permitir a partir do histórico</td><td class="no">Não</td><td>Sim</td></tr>
+          <tr><td>Relatório semanal</td><td class="no">Não</td><td>Sim</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <div class="plans">
+          <div class="plan"><b>1 mês</b><span class="price">50 MT</span><small>Renovação mensal</small></div>
+          <div class="plan best"><b>6 meses<span class="tag">Popular</span></b><span class="price">250 MT</span><small>≈ 42 MT por mês</small><small class="save">Poupa 50 MT</small></div>
+          <div class="plan"><b>12 meses<span class="tag">Melhor valor</span></b><span class="price">450 MT</span><small>≈ 38 MT por mês</small><small class="save">Poupa 150 MT</small></div>
+          <p class="pay-note">O pagamento é feito por M-Pesa, dentro do app, no ecrã Premium. Depois de enviar a mensagem de confirmação, a equipa confirma o pagamento e ativa o seu Premium.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOWNLOAD ================= -->
+<section class="dl" id="baixar" style="padding-top:0">
+  <div class="wrap">
+    <div class="dl-card">
+      <div>
+        <h2>Baixe o SPACE e proteja o seu telemóvel hoje</h2>
+        <p class="lead">Instale o app no seu Android e ligue a proteção em segundos. Não precisa de cartão nem de conta.</p>
+        <a class="btn" href="downloads/Space.apk" data-apk download>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.7-3a.35.35 0 0 0-.6-.35l-1.75 3.03a10.8 10.8 0 0 0-8.9 0L6.3 6.15a.35.35 0 0 0-.6.35l1.7 3A10 10 0 0 0 2 18h20a10 10 0 0 0-4.4-8.5zM8 15.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Baixar o app (APK)
+        </a>
+        <dl class="specs" style="margin-top:34px">
+          <dt>Versão atual</dt><dd class="ver">SPACE <span data-bind="version">1.8.1</span></dd>
+          <dt>Lançamento</dt><dd data-bind="date">Dezembro de 2026</dd>
+          <dt>Requisitos</dt><dd>Android 8.0 ou superior</dd>
+          <dt>Tamanho</dt><dd data-bind="size">1,4 MB</dd>
+          <dt>Desenvolvido por</dt><dd>DRG STUDIO</dd>
+        </dl>
+      </div>
+      <div class="dl-side">
+        <h3>Como instalar</h3>
+        <ol class="steps">
+          <li><span><b>Baixe o arquivo.</b> Toque no botão e guarde o arquivo <span data-bind="file">Space.apk</span> no telemóvel.</span></li>
+          <li><span><b>Abra o arquivo.</b> Se o Android avisar, toque em <b>Configurações</b> e permita a instalação a partir desta fonte.</span></li>
+          <li><span><b>Instale e abra.</b> Toque em <b>Instalar</b>, abra o SPACE e toque no botão grande para ligar a proteção.</span></li>
+          <li><span><b>Aceite o pedido de VPN.</b> O Android pede autorização uma vez. O filtro corre no próprio aparelho.</span></li>
+        </ol>
+        <p class="safe">O Android e o Google Play Protect mostram um aviso em todo app instalado fora da loja, sobretudo se usa a função de VPN. Baixe só deste site oficial da DRG STUDIO.</p>
+        <div class="verify">
+          <h3>Confirme que é o original</h3>
+          <p>No app, abra Segurança › Proteção da app e dos dados › Integridade da app e compare a assinatura (SHA-256) com esta:</p>
+          <code id="fp" data-bind="fingerprint">32:5A:E8:38:6F:CA:3C:5F:12:D3:BB:F1:55:24:A8:C2:8E:27:5D:F6:34:19:6C:36:1C:32:85:52:19:8F:96:33</code>
+          <button class="copy" type="button" id="copy">Copiar assinatura</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUPORTE ================= -->
+<section id="suporte">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 style="font-size:clamp(2rem,4.4vw,3.2rem)">Precisa de ajuda?</h2>
+      <p style="color:var(--muted);margin-top:16px;font-size:1.1rem">A equipa da DRG STUDIO responde dúvidas sobre instalação, conta e pagamentos do Premium.</p>
+      <div class="channels">
+        <a class="channel" data-bind-href="mailto" href="#">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span>
+          <span><b>E-mail</b><span data-bind="email">drgstudio33@gmail.com</span></span>
+        </a>
+        <a class="channel wa" data-bind-href="wa" href="#">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 18.8L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a3.5 3.5 0 0 1-1.5-1.5l.8-.8-1-2L9 9.5z"/></svg></span>
+          <span><b>WhatsApp</b><span data-bind="whatsapp">+258 84 968 4989</span></span>
+        </a>
+        <div class="channel">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span><b>Atendimento</b><span data-bind="hours">Das 8h às 23h</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary>O SPACE é grátis?</summary>
+        <p>Sim, para começar. O plano grátis dá 15 minutos de proteção por dia, com listas básicas e funções como Foco, Crianças, Saúde do telemóvel e Quem te espia. O Premium tira o limite de tempo e abre a proteção avançada e o controle de apps.</p>
+      </details>
+      <details>
+        <summary>Preciso de criar conta?</summary>
+        <p>Não para usar o SPACE. A conta só é pedida quando quer ativar o Premium, para ligar o pagamento a si.</p>
+      </details>
+      <details>
+        <summary>Como ativo o Premium?</summary>
+        <p>Abra o app, vá ao ecrã Premium, escolha o pacote e pague por M-Pesa. Depois envie a mensagem de confirmação. A equipa confirma o pagamento e ativa o seu Premium com a data de validade.</p>
+      </details>
+      <details>
+        <summary>O Android avisou que o app é desconhecido. É seguro?</summary>
+        <p>Esse aviso aparece em todo app instalado fora da Google Play. Baixe o arquivo só deste site e confirme a assinatura, como explicado na secção de download.</p>
+      </details>
+      <details>
+        <summary>Porque aparece uma chave no topo do ecrã?</summary>
+        <p>É normal. O Android mostra uma chave sempre que uma app de proteção como o SPACE está ligada. A filtragem é feita no telemóvel e o SPACE não envia o seu tráfego para nenhum servidor nosso.</p>
+      </details>
+      <details>
+        <summary>O SPACE bloqueia todos os anúncios?</summary>
+        <p>Não consegue garantir 100%. Bloqueia a maioria dos anúncios e rastreadores conhecidos, mas anúncios servidos pelo mesmo endereço do conteúdo, como dentro de alguns vídeos, podem continuar a aparecer.</p>
+      </details>
+      <details>
+        <summary>O SPACE guarda o que eu navego?</summary>
+        <p>Não guarda os sites que abre normalmente. Guarda apenas, no seu telemóvel, contadores e o histórico dos endereços bloqueados, de forma cifrada. Você pode apagá-lo quando quiser.</p>
+      </details>
+      <details>
+        <summary>Tenho de mudar alguma definição do Android?</summary>
+        <p>Normalmente não. Se o DNS privado do Android estiver em modo estrito, desative-o para o filtro funcionar. Algumas funções, como o Quem te espia, pedem Android 10 ou superior.</p>
+      </details>
+      <details>
+        <summary>Funciona no iPhone?</summary>
+        <p>Por enquanto, o SPACE é só para Android 8.0 ou superior.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#topo">
+      <span class="logo"><svg viewBox="0 0 108 108" aria-hidden="true"><g fill="none" stroke="#FF1F2D" stroke-width="8" stroke-linecap="round"><path d="M54 24v30"/><path d="M36 37a31 31 0 1 0 36 0"/></g></svg></span>
+      <span><b>SPACE</b><small>by DRG STUDIO</small></span>
+    </a>
+    <span>© <span id="year">2026</span> DRG STUDIO. Todos os direitos reservados.</span>
+    <a href="#suporte">Contacto e suporte</a>
+  </div>
+  <div class="wrap"><p class="fine">O SPACE bloqueia domínios conhecidos de anúncios, rastreadores e ameaças através de um filtro DNS local. Não remove todos os anúncios de todas as apps e não substitui um antivírus.</p></div>
+</footer>
+
+<script>
+/* ============================================================
+   EDITE AQUI: é o único sítio com dados que mudam.
+   ============================================================ */
+const CONFIG = {
+  version:     "1.8.1",                       // igual ao versionName do app
+  date:        "Dezembro de 2026",            // data de lançamento desta versão
+  apkUrl:      "downloads/Space.apk",         // caminho/URL do ficheiro APK
+  size:        "1,4 MB",                       // tamanho do APK
+  fingerprint: "32:5A:E8:38:6F:CA:3C:5F:12:D3:BB:F1:55:24:A8:C2:8E:27:5D:F6:34:19:6C:36:1C:32:85:52:19:8F:96:33", // SHA-256 do certificado (não muda enquanto usar a mesma keystore)
+  email:       "drgstudio33@gmail.com",       // e-mail de suporte
+  whatsapp:    "+258 84 968 4989",            // WhatsApp (com código do país)
+  hours:       "Das 8h às 23h"
+};
+/* ============================================================ */
+
+(function(){
+  const $$ = s => document.querySelectorAll(s);
+  const set = (k, v) => $$('[data-bind="'+k+'"]').forEach(e => e.textContent = v);
+  set('version', CONFIG.version); set('date', CONFIG.date); set('size', CONFIG.size);
+  set('email', CONFIG.email); set('whatsapp', CONFIG.whatsapp); set('hours', CONFIG.hours);
+  set('fingerprint', CONFIG.fingerprint);
+  set('file', CONFIG.apkUrl.split('/').pop());
+  $$('[data-apk]').forEach(a => { if (a.hasAttribute('download')) a.setAttribute('href', CONFIG.apkUrl); });
+  $$('[data-bind-href="mailto"]').forEach(a => a.href = 'mailto:' + CONFIG.email);
+  const digits = CONFIG.whatsapp.replace(/[^\d]/g, '');
+  $$('[data-bind-href="wa"]').forEach(a => {
+    if (/^\d{10,15}$/.test(digits)) { a.href = 'https://wa.me/' + digits; a.target = '_blank'; a.rel = 'noopener'; }
+    else { a.removeAttribute('href'); }
+  });
+  const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+
+  const btn = document.getElementById('copy'), fp = document.getElementById('fp');
+  if (btn && fp) btn.addEventListener('click', function(){
+    const t = fp.textContent.trim();
+    const ok = () => { btn.textContent = 'Copiado ✓'; setTimeout(() => btn.textContent = 'Copiar assinatura', 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => {});
+    else { const r = document.createRange(); r.selectNodeContents(fp); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); ok(); } catch(e){} }
+  });
+})();
+</script>
+</body>
+</html>
